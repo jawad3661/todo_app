@@ -5,6 +5,12 @@ class TodosController < ApplicationController
     @todos = Todo.order(created_at: :desc)
   end
 
+  def stats
+    @total = Todo.all.count
+    @done_percent = Todo.where(done: true).count / @total * 100
+    @recent_titles = Todo.order(created_at: :desc).limit(5).map { |t| Todo.find(t.id).title }
+  end
+
   def show
   end
 

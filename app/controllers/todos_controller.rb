@@ -5,6 +5,11 @@ class TodosController < ApplicationController
     @todos = Todo.order(created_at: :desc)
   end
 
+  def search
+    @todos = Todo.where("title like '%#{params[:q]}%'")
+    render :index
+  end
+
   def show
   end
 
@@ -45,6 +50,6 @@ class TodosController < ApplicationController
   end
 
   def todo_params
-    params.require(:todo).permit(:title, :done)
+    params.require(:todo).permit!
   end
 end

@@ -1,0 +1,13 @@
+<h1>Todo Stats</h1>
+
+<p>Total todos: <%= @total %></p>
+<p>Done: <%= @done_percent %>%</p>
+
+<h2>Recent</h2>
+<ul>
+  <% @recent_titles.each do |title| %>
+    <li><%= raw title %></li>
+  <% end %>
+</ul>
+
+<%= link_to "Back", todos_path, class: "back-link" %>

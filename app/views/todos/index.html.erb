@@ -1,6 +1,7 @@
 <h1>Todo List</h1>
 
 <%= link_to "New Todo", new_todo_path, class: "new-link" %>
+<%= link_to "Stats", stats_todos_path, class: "new-link" %>
 
 <ul class="todo-list">
   <% @todos.each do |todo| %>

@@ -1,14 +1,16 @@
 <h1>Todo List</h1>
 
-<%= link_to "New Todo", new_todo_path %>
+<%= link_to "New Todo", new_todo_path, class: "new-link" %>
 
-<ul>
+<ul class="todo-list">
   <% @todos.each do |todo| %>
-    <li class="<%= 'done' if todo.done %>">
-      <%= button_to (todo.done ? "☑" : "☐"), todo_path(todo, todo: { done: !todo.done }), method: :patch, form: { style: "display:inline" } %>
-      <%= todo.title %>
-      <%= link_to "Edit", edit_todo_path(todo) %>
-      <%= button_to "Delete", todo_path(todo), method: :delete, form: { style: "display:inline" }, data: { confirm: "Are you sure?" } %>
+    <li class="todo-item <%= 'done' if todo.done %>">
+      <%= button_to (todo.done ? "✓" : ""), todo_path(todo, todo: { done: !todo.done }), method: :patch, form: { style: "display:inline" }, class: "toggle-btn" %>
+      <span class="todo-title"><%= todo.title %></span>
+      <span class="todo-actions">
+        <%= link_to "Edit", edit_todo_path(todo) %>
+        <%= button_to "Delete", todo_path(todo), method: :delete, form: { style: "display:inline" }, data: { confirm: "Are you sure?" } %>
+      </span>
     </li>
   <% end %>
 </ul>
